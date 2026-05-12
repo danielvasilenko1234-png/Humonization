@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Li-mit Studio | AI Humanizer & Detector</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- SDK Telegram для связи с мессенджером -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Верхняя панель: Название и Баланс -->
+        <nav class="user-nav">
+            <div class="brand">Li-mit <span class="blue">Studio</span></div>
+            <div class="user-controls">
+                <div class="balance-pill">
+                    💎 <span id="tokenBalance">10</span>
+                </div>
+                <button class="btn-icon" onclick="openCabinet()">
+                    <img src="https://img.icons8.com/ios-glyphs/30/2c4bff/user--v1.png" width="24">
+                </button>
+            </div>
+        </nav>
+
+        <header class="main-header">
+            <h1>AI Humanizer & Detector</h1>
+            <p>Проверьте текст на ИИ и сделайте его живым</p>
+        </header>
+
+        <main class="editor-section">
+            <div class="editor-card">
+                <div class="card-tabs">
+                    <span class="tab active">Текст</span>
+                </div>
+                
+                <textarea id="aiInput" placeholder="Вставьте текст, который нужно очеловечить..."></textarea>
+                
+                <!-- Блок результата -->
+                <div id="outputContainer" class="output-box" style="display: none;">
+                    <div class="output-header">Результат обработки:</div>
+                    <div id="resultText"></div>
+                </div>
+
+                <div class="card-actions">
+                    <div class="char-info">Символов: <span id="charCount">0</span></div>
+                    <div class="button-group">
+                        <button class="btn-outline" onclick="process('detect')">Детект ИИ</button>
+                        <button class="btn-primary" onclick="process('humanize')">Хуманизация</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- МОДАЛКА: Кабинет -->
+    <div id="cabinetModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCabinet()">&times;</span>
+            <h2>Личный кабинет</h2>
+            <div class="user-id-box">Telegram ID: <span id="tgId">---</span></div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-val" id="cabTokens">10</span>
+                    <span class="stat-label">Токенов</span>
+                </div>
+            </div>
+            <button class="btn-buy-tokens" onclick="openStarsAlert()">Пополнить баланс</button>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА: Жидкое стекло (Оплата Stars) -->
+    <div id="starsOverlay" class="stars-overlay">
+        <div class="glass-alert">
+            <div class="stars-icon">⭐</div>
+            <h3>Токены закончились</h3>
+            <p>Для продолжения работы пополните баланс за Telegram Stars</p>
+            
+            <div class="offer-card">
+                <span class="offer-amount">50 Токенов</span>
+                <button class="btn-stars" onclick="payWithStars()">
+                    <img src="https://telegram.org/img/emoji/40/2B50.png" width="18"> 150
+                </button>
+            </div>
+            
+            <button class="btn-close-glass" onclick="closeStarsAlert()">Закрыть</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
